@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Philosophy for beginners</title>
+<meta name="claude:search" content="A set of 26 short beginner courses on great Western philosophers, from Socrates to Martha Nussbaum, in plain language. Each has four lessons with everyday examples, key words, an objection, an exercise and a quiz, and progress is remembered in the browser. Plum, sky-blue and saffron pages with illustrated arches. Also: philosophy 101, intro to philosophy, history of philosophy course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b15);--ink:light-dark(#2c0f1e,#f8e9e4);--soft:light-dark(#71505f,#cfaebb);--line:light-dark(#e6d3d6,#4c2a3b);--pink:light-dark(#fbe6df,#35172a);--plum:#5b1f3d;--link:light-dark(#8a2350,#f5b9a6);--ok:light-dark(#dff0dd,#1f4430);--no:light-dark(#fbd9d2,#5c2326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Alegreya Sans",Candara,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:66ch;text-wrap:pretty}a{color:var(--link)}
+:focus-visible{outline:3px solid #f2b632;outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1160px)/2),4vw)}
+.plum{background:var(--plum);color:#fff8f0}.plum a{color:#fff8f0}.pink{background:var(--pink)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;background:#f2b632;color:#2c0f1e!important;border:0;border-radius:4px;font:700 18px "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffcb57}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:end;padding-bottom:0}
+.hero>div{align-self:center;display:grid;gap:20px;justify-items:start;padding-bottom:40px}
+.hero p{font-size:20px}.hero svg{display:block;width:100%;height:auto}
+.hero svg a:hover path,.hero svg a:focus-visible path{fill:#f2b632}.hero svg a:hover text{fill:#2c0f1e}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:28px}
+.paths p{margin-top:6px}.paths a{white-space:nowrap;display:inline-block;padding:5px 0;margin-right:16px}
+.era{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:24px 56px;border-top:1px solid var(--line)}
+.era header p{margin-top:10px;color:var(--soft)}
+.era ul{list-style:none;margin:0;padding:0}
+.era li+li{border-top:1px solid var(--line)}
+.era li a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;text-decoration:none;color:inherit}
+.era li:first-child a{padding-top:0}
+.era li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.era li p{line-height:1.35;margin-top:3px}.era small{font-size:15px;color:var(--soft)}
+.era .done{color:var(--link);font-weight:700}
+.win{display:block;width:100%;height:auto}
+/* course */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px 6vw;align-items:end;padding-top:20px;padding-bottom:0}
+.top nav{grid-column:1/-1}.top nav a{display:inline-block;padding:10px 0}
+.top>div{align-self:center;display:grid;gap:14px;padding-bottom:40px}
+.top .q{font:400 24px/1.3 "Young Serif",Georgia,serif;color:#f7c9bb}
+.top figure{margin:0}.top figcaption{font-size:16px;line-height:1.3;padding:0 0 12px;text-align:center}
+.life{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 6vw;align-items:center}
+.life h2{margin-bottom:12px}blockquote{margin:0;font:400 23px/1.35 "Young Serif",Georgia,serif}
+blockquote footer{font:16px/1.4 "Alegreya Sans",sans-serif;color:var(--soft);margin-top:10px}
+.les{margin:0;padding:0;list-style:none;counter-reset:l}
+.les li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px 6vw;padding:30px 0;border-top:1px solid var(--line)}
+.les h3{font-size:25px;margin-bottom:10px}
+.les aside{background:var(--pink);padding:18px 22px;border-radius:4px;align-self:start}
+.les aside b{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw}
+.two h2{font-size:26px;margin-bottom:10px}dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}
+fieldset{border:0;margin:28px 0 0;padding:0}legend{font-weight:700;font-size:20px;padding:0;margin-bottom:10px;max-width:60ch}
+.opt{display:block;width:100%;max-width:720px;text-align:left;min-height:48px;margin:0 0 8px;padding:10px 16px;font:inherit;line-height:1.35;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:4px;cursor:pointer}
+.opt:hover:enabled{border-color:var(--ink);background:var(--pink)}.opt:disabled{cursor:default;opacity:1}
+.opt.r{background:var(--ok)}.opt.w{background:var(--no)}
+.score{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.score p{font-size:20px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}.next a{padding:10px 0}
+@media(max-width:820px){.hero,.era,.life,.les li,.two{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:560px;margin-inline:auto}.top{grid-template-columns:minmax(0,1fr) minmax(0,220px)}}
+@media(max-width:600px){.top,.paths{grid-template-columns:minmax(0,1fr)}.top>div{padding-bottom:0}.top figure{width:210px;margin-inline:auto}.era li a{grid-template-columns:52px minmax(0,1fr)}.era li small{grid-column:2;margin-top:-12px}}
+</style></head><body>
+<main id="home">
+<section class="band plum hero">
+<div><h1>Philosophy for beginners</h1>
+<p>Short courses on 26 thinkers, from ancient Athens to today. Each one takes about five minutes to read: four ideas in plain words, everyday examples and a quick quiz.</p>
+<a class="btn" id="go" href="#socrates">Start with Socrates</a><p id="count" hidden></p></div>
+<svg id="arches" viewBox="0 0 600 560" role="group" aria-label="Six arches, one for each period. The further in, the longer ago."></svg>
+</section>
+<section class="band pink"><h2>Or start from a question</h2><div class="paths" id="paths"></div></section>
+<div id="eras"></div>
+<section class="band plum"><p>These courses follow the Western tradition, with one thinker from the Islamic world who shaped it. Great traditions from India, China, Africa and elsewhere deserve courses of their own. The explanations simplify, and scholars disagree about many of the details. The reading tips are the way to go deeper.</p></section>
+</main>
+<main id="course" hidden></main>
+<script src="courses/1-ancient-medieval.js"></script>
+<script src="courses/2-reason-nineteenth.js"></script>
+<script src="courses/3-modern.js"></script>
+<script src="courses/pictures.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),C=window.COURSES,by=Object.fromEntries(C.map(c=>[c.id,c]));
+const ERAS=[
+["ancient","Ancient Greece and Rome","400 BC to AD 135","People begin to ask how to live and what is real, using argument instead of myth."],
+["medieval","The Middle Ages","350 to 1300","Christian and Muslim thinkers join Greek philosophy to belief in one God."],
+["reason","The age of reason","1600 to 1800","Science shakes the old certainties. What can we know, and who should rule?"],
+["nineteenth","The 19th century","1800 to 1900","Industry, revolution and doubt. Thinkers turn to history, society and the lonely individual."],
+["twentieth","The 20th century","1900 to 1970","After two world wars, philosophers look again at language, freedom and evil."],
+["contemporary","Today's debates","1970 to now","Fairness, hidden power, animals and global poverty. Two of these four are still writing."]];
+const PATHS=[["How should I live?",["aristotle","epicurus","epictetus","nietzsche"]],["What can I really know?",["socrates","descartes","hume","kant"]],["What makes a society fair?",["plato","locke","marx","rawls"]],["Am I free to be who I want?",["spinoza","kierkegaard","sartre","beauvoir"]]];
+const KEY="philosophy-courses-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
+const answers=c=>saved[c.id]||{},done=c=>Object.keys(answers(c)).length===c.Q.length,score=c=>c.Q.filter((q,i)=>answers(c)[i]===q[1]).length;
+// Shuffle answers the same way on every visit
+const hash=s=>[...s].reduce((h,x)=>Math.imul(h^x.charCodeAt(0),16777619)>>>0,2166136261);
+const opts=q=>[q[1],...q[2]].sort((a,b)=>hash(a+q[0])-hash(b+q[0]));
+const win=(c,l)=>`<svg class="win" viewBox="0 0 200 220" ${l?`role="img" aria-label="${c.cap}"`:'aria-hidden="true"'}><clipPath id="k-${c.id}${l?'-l':''}"><path d="M0 220V100A100 100 0 0 1 200 100V220Z"/></clipPath><g clip-path="url(#k-${c.id}${l?'-l':''})"><path fill="#9fd3ea" d="M0 0H200V220H0Z"/><path fill="#efc3b4" d="M0 176H200V220H0Z"/>${window.PICTURES[c.id]}</g></svg>`;
+
+// Hero: nested arches, today in front, ancient Greece in the distance
+{const col=["#7d2f50","#a04a62","#c26d74","#dc9484","#efbfae","#9fd3ea"],names=["Today","20th century","19th century","Age of reason","Middle Ages","Greece"];
+const robe=(x,y,s,f,g,arm)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="6" cy="1" rx="34" ry="5" fill="#2c0f1e" opacity=".25"/><path d="M-17-104Q0-116 17-104L29 0H-27Z" fill="${f}"/><path d="M17-104L29 0H4Q18-50-6-108Z" fill="${g}"/><path d="${arm}" stroke="${f}" stroke-width="12" stroke-linecap="round" fill="none"/><circle cy="-126" r="15" fill="#8a4a35"/><path d="M-15-128Q-14-145 2-144Q18-142 15-126Q8-136-4-134ZM-9-118Q0-100 11-116Q12-106 2-98Q-8-102-9-118Z" fill="#fff8f0"/></g>`;
+$("arches").innerHTML=ERAS.map((_,k)=>{const x=k*44,y=k*62,w=600-2*x,rx=w/2,ry=Math.min(rx,250-k*24),e=ERAS[5-k];
+return `<a href="#era-${e[0]}" aria-label="${e[1]}"><path d="M${x} 560V${y+ry}A${rx} ${ry} 0 0 1 ${600-x} ${y+ry}V560Z" fill="${col[k]}"/><text x="300" y="${y+(k==5?50:42)}" text-anchor="middle" font-size="${k==5?25:23}" font-family="Young Serif,Georgia,serif" fill="${k<3?'#fff8f0':'#2c0f1e'}">${names[k]}</text></a>`}).join('')
++`<g pointer-events="none"><path d="M220 470H380L600 560H0Z" fill="#fbe6df"/><path d="M178 487H422M122 510H478M60 535H540" stroke="#dc9484" stroke-width="2"/><path d="M220 470V446H236V436H364V446H380V470Z" fill="#fff8f0"/><path d="M228 436L300 408L372 436Z" fill="#fff8f0"/><path d="M246 446V470M268 446V470M290 446V470M312 446V470M334 446V470M356 446V470" stroke="#dc9484" stroke-width="5"/>`
++robe(268,512,.62,"#c8472f","#9c3120","M12-96L26-118L24-152")+robe(330,514,.62,"#2f6f9f","#235478","M12-94L34-82L52-84")
++robe(128,552,1.15,"#f2b632","#cf9216","M12-96L32-74L16-58")+robe(478,554,1.2,"#fff8f0","#efc3b4","M-12-96L-34-76L-50-88")+`</g>`}
+
+$("paths").innerHTML=PATHS.map(([q,ids])=>`<div><h3>${q}</h3><p>${ids.map(i=>`<a href="#${i}">${by[i].n}</a>`).join(' ')}</p></div>`).join('');
+function home(){
+const n=C.filter(done).length,nx=C.find(c=>!done(c));
+$("count").hidden=!n;$("count").textContent=`${n} of ${C.length} courses finished`;
+$("go").textContent=!nx?"Read Socrates again":n?`Continue with ${nx.n}`:"Start with Socrates";$("go").href="#"+(nx||C[0]).id;
+$("eras").innerHTML=ERAS.map(([k,t,d,s])=>`<section class="band era" id="era-${k}"><header><h2>${t}</h2><p>${d}</p><p>${s}</p></header><ul>${C.filter(c=>c.era===k).map(c=>`<li><a href="#${c.id}">${win(c)}<div><h3>${c.n}</h3><p>${c.q}</p></div>${done(c)?`<small class="done">Finished, ${score(c)} of 3</small>`:`<small>${c.d}</small>`}</a></li>`).join('')}</ul></section>`).join('')}
+
+function quiz(c){const a=answers(c);
+$("quiz").innerHTML=c.Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${opts(q).map(o=>{const on=i in a,cl=!on?'':o===q[1]?' r':o===a[i]?' w':'';return `<button class="opt${cl}" data-q="${i}" ${on?'disabled':''}>${o}${cl===' r'?' (correct)':cl?' (your answer)':''}</button>`}).join('')}<p role="status">${i in a?`<b>${a[i]===q[1]?'Yes.':'Not quite.'}</b> ${q[3]}`:''}</p></fieldset>`).join('')
++(done(c)?`<div class="score"><p><b>${score(c)} of 3 correct.</b> Course finished.</p><button class="btn" id="again">Take the quiz again</button></div>`:'')}
+
+function course(c){const i=C.indexOf(c),b=C[i-1],n=C[i+1];
+$("course").innerHTML=`<section class="band plum top"><nav><a href="#era-${c.era}">All courses</a></nav><div><h1 tabindex="-1">${c.n}</h1><p>${c.d}, ${c.p}</p><p class="q">${c.q}</p><p>${c.h}</p></div><figure><figcaption>${c.cap}</figcaption>${win(c,1)}</figure></section>
+<section class="band life"${c.V?'':' style="grid-template-columns:minmax(0,1fr)"'}><div><h2>The life</h2><p>${c.life}</p></div>${c.V?`<blockquote>${c.V[0]}<footer>${c.V[1]}</footer></blockquote>`:''}</section>
+<section class="band" style="padding-top:0"><h2 style="margin-bottom:24px">Four big ideas</h2><ol class="les">${c.L.map(l=>`<li><div><h3>${l[0]}</h3><p>${l[1]}</p></div><aside><b>For example</b><p>${l[2]}</p></aside></li>`).join('')}</ol></section>
+<section class="band plum two"><div><h2>A fair objection</h2><p>${c.O}</p></div><div><h2>Try it yourself</h2><p>${c.T}</p></div></section>
+<section class="band two"><div><h2>Words to know</h2><dl>${c.K.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div><div><h2>What to read next</h2><p>${c.R}</p></div></section>
+<section class="band pink"><h2>Check what you learned</h2><div id="quiz"></div></section>
+<nav class="band next" aria-label="Other courses">${b?`<a href="#${b.id}">Previous: ${b.n}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n.id}">Next: ${n.n}</a>`:'<a class="btn" href="#home">Back to all courses</a>'}</nav>`;quiz(c)}
+
+let now=null;
+$("course").addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t||!now)return;
+if(t.id==="again"){delete saved[now.id];save();quiz(now);$("quiz").querySelector("button").focus();return}
+const q=+t.dataset.q;(saved[now.id]??={})[q]=opts(now.Q[q])[[...t.parentNode.querySelectorAll(".opt")].indexOf(t)];save();quiz(now);
+($("quiz").querySelector(".opt:enabled")||$("again")).focus({preventScroll:true})});
+function route(first){const h=location.hash.slice(1),c=Object.hasOwn(by,h)?by[h]:null;now=c;
+$("home").hidden=!!c;$("course").hidden=!c;
+if(c){course(c);scrollTo(0,0);if(first!==true)$("course").querySelector("h1").focus({preventScroll:true})}
+else{home();const s=h.startsWith("era-")&&$(h);s?s.scrollIntoView():scrollTo(0,0)}}
+addEventListener("hashchange",route);route(true);
+}
+</script></body></html>
