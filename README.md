@@ -1,9 +1,9 @@
 # Philosophy for beginners
 
-29 short courses on great philosophers, from Socrates to Slavoj Žižek, in plain language.
+30 short courses on great philosophers, from Socrates to Slavoj Žižek, in plain language, plus a set of big questions about being with several philosophers' answers side by side.
 
 **Read it here: https://rostam.github.io/philosophy-for-beginners/**
 
-It is a plain static site with no build step: open `index.html` to run it locally. The course texts are in `courses/`: the numbered files hold the basics, and the `deeper-` files hold the "Going deeper" parts.
+It is a plain static site with no build step: open `index.html` to run it locally. The course texts are in `courses/`: the numbered files hold the basics, and the `deeper-` files hold the "Going deeper" parts. `questions.js` holds the big questions.
 
 The texts were written with Claude and have not been checked against sources, so verify quotes and dates before relying on them.

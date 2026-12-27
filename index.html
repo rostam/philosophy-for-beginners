@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Philosophy for beginners</title>
-<meta name="claude:search" content="A set of 29 short beginner courses on great Western philosophers, from Socrates to Slavoj Žižek, in plain language. Each has four lessons with everyday examples, a longer part on the main arguments and books, key words, an objection, an exercise and a quiz, and progress is remembered in the browser. Plum, sky-blue and saffron pages with illustrated arches. Also: philosophy 101, intro to philosophy, history of philosophy course.">
+<meta name="claude:search" content="A set of 30 short beginner courses on great Western philosophers, from Socrates to Slavoj Žižek, in plain language. Each has four lessons with everyday examples, a longer part on the main arguments and books, key words, an objection, an exercise and a quiz, and progress is remembered in the browser. Eleven big questions about being compare several answers. Plum, sky-blue and saffron pages with illustrated arches. Also: philosophy 101, intro to philosophy, history of philosophy course.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b15);--ink:light-dark(#2c0f1e,#f8e9e4);--soft:light-dark(#71505f,#cfaebb);--line:light-dark(#e6d3d6,#4c2a3b);--pink:light-dark(#fbe6df,#35172a);--plum:#5b1f3d;--link:light-dark(#8a2350,#f5b9a6);--ok:light-dark(#dff0dd,#1f4430);--no:light-dark(#fbd9d2,#5c2326)}
@@ -23,6 +23,11 @@ p{margin:0;max-width:66ch;text-wrap:pretty}a{color:var(--link)}
 .hero>div{align-self:center;display:grid;gap:20px;justify-items:start;padding-bottom:40px}
 .hero p{font-size:20px}.hero svg{display:block;width:100%;height:auto}
 .hero svg a:hover path,.hero svg a:focus-visible path{fill:#f2b632}.hero svg a:hover text{fill:#2c0f1e}
+.qs{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.qs a{display:block;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;height:100%}.qs a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.qs p{font-size:16px;color:var(--soft);line-height:1.35;margin-top:4px}
+.ans{list-style:none;margin:0;padding:0}.ans li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 28px;padding:28px 0;border-top:1px solid var(--line)}.ans li:first-child{border:0;padding-top:0}
+.ans h2{font-size:25px;margin:2px 0 10px}.ans p+p{margin-top:8px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:28px}
 .paths p{margin-top:6px}.paths a{white-space:nowrap;display:inline-block;padding:5px 0;margin-right:16px}
 .era{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:24px 56px;border-top:1px solid var(--line)}
@@ -62,16 +67,17 @@ fieldset{border:0;margin:28px 0 0;padding:0}legend{font-weight:700;font-size:20p
 .score p{font-size:20px}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}.next a{padding:10px 0}
 @media(max-width:820px){.hero,.era,.life,.les li,.two,.deep article{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:560px;margin-inline:auto}.top{grid-template-columns:minmax(0,1fr) minmax(0,220px)}}
-@media(max-width:600px){.top,.paths{grid-template-columns:minmax(0,1fr)}.top>div{padding-bottom:0}.top figure{width:210px;margin-inline:auto}.era li a{grid-template-columns:52px minmax(0,1fr)}.era li small{grid-column:2;margin-top:-12px}}
+@media(max-width:600px){.top,.paths,.qs{grid-template-columns:minmax(0,1fr)}.top>div{padding-bottom:0}.top figure{width:210px;margin-inline:auto}.ans li{grid-template-columns:56px minmax(0,1fr);gap:6px 16px}.era li a{grid-template-columns:52px minmax(0,1fr)}.era li small{grid-column:2;margin-top:-12px}}
 </style></head><body>
 <main id="home">
 <section class="band plum hero">
 <div><h1>Philosophy for beginners</h1>
-<p>Short courses on 29 thinkers, from ancient Athens to today. Each one starts with four ideas in plain words and everyday examples. Then it goes deeper into the arguments and the books, and ends with a quick quiz.</p>
-<a class="btn" id="go" href="#socrates">Start with Socrates</a><p id="count" hidden></p></div>
+<p>Short courses on 30 thinkers, from ancient Athens to today. Each one starts with four ideas in plain words and everyday examples. Then it goes deeper into the arguments and the books, and ends with a quick quiz.</p>
+<a class="btn" id="go" href="#socrates">Start with Socrates</a><a href="#questions">Or compare answers to big questions</a><p id="count" hidden></p></div>
 <svg id="arches" viewBox="0 0 600 560" role="group" aria-label="Six arches, one for each period. The further in, the longer ago."></svg>
 </section>
-<section class="band pink"><h2>Or start from a question</h2><div class="paths" id="paths"></div></section>
+<section class="band pink" id="questions"><h2>Big questions about being</h2><p style="margin-top:10px">Pick a question and see how different philosophers answer it, side by side.</p><ul class="qs" id="qs"></ul></section>
+<section class="band"><h2>Or follow a theme</h2><div class="paths" id="paths"></div></section>
 <div id="eras"></div>
 <section class="band plum"><p>These courses follow the Western tradition, with one thinker from the Islamic world who shaped it. Great traditions from India, China, Africa and elsewhere deserve courses of their own. The explanations simplify, and scholars disagree about many of the details. The reading tips are the way to go deeper.</p></section>
 </main>
@@ -83,6 +89,7 @@ fieldset{border:0;margin:28px 0 0;padding:0}legend{font-weight:700;font-size:20p
 <script src="courses/deeper-2.js"></script>
 <script src="courses/deeper-3.js"></script>
 <script src="courses/deeper-4.js"></script>
+<script src="courses/questions.js"></script>
 <script src="courses/pictures.js"></script>
 <script>
 {
@@ -94,7 +101,7 @@ const ERAS=[
 ["nineteenth","The 19th century","1800 to 1900","Industry, revolution and doubt. Thinkers turn to history, society and the lonely individual."],
 ["twentieth","The 20th century","1900 to 1970","After two world wars, philosophers look again at language, freedom and evil."],
 ["contemporary","Today's debates","1970 to now","Fairness, hidden power, global poverty, animals and ideology. Three of these five are still writing."]];
-const PATHS=[["How should I live?",["aristotle","epicurus","epictetus","nietzsche"]],["What can I really know?",["socrates","descartes","hume","kant"]],["What makes a society fair?",["plato","locke","rousseau","marx","rawls"]],["Am I free to be who I want?",["spinoza","kierkegaard","heidegger","sartre","beauvoir"]]];
+const PATHS=[["How should I live?",["aristotle","epicurus","epictetus","nietzsche"]],["What can I really know?",["socrates","descartes","hume","kant","husserl"]],["What makes a society fair?",["plato","locke","rousseau","marx","rawls"]],["Am I free to be who I want?",["spinoza","kierkegaard","heidegger","sartre","beauvoir"]]];
 const DEEP=window.DEEPER;
 const KEY="philosophy-courses-v1";
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
@@ -114,6 +121,9 @@ return `<a href="#era-${e[0]}" aria-label="${e[1]}"><path d="M${x} 560V${y+ry}A$
 +robe(268,512,.62,"#c8472f","#9c3120","M12-96L26-118L24-152")+robe(330,514,.62,"#2f6f9f","#235478","M12-94L34-82L52-84")
 +robe(128,552,1.15,"#f2b632","#cf9216","M12-96L32-74L16-58")+robe(478,554,1.2,"#fff8f0","#efc3b4","M-12-96L-34-76L-50-88")+`</g>`}
 
+const QS=window.QUESTIONS,qby=Object.fromEntries(QS.map(q=>[q.id,q])),last=c=>c.n.replace(/ \(.*/,'').split(' ').pop();
+const short=c=>c.id==="ibn-sina"?"Ibn Sina":last(c);
+$("qs").innerHTML=QS.map(q=>`<li><a href="#${q.id}"><h3>${q.q}</h3><p>${q.A.map(a=>short(by[a[0]])).join(', ')}</p></a></li>`).join('');
 $("paths").innerHTML=PATHS.map(([q,ids])=>`<div><h3>${q}</h3><p>${ids.map(i=>`<a href="#${i}">${by[i].n}</a>`).join(' ')}</p></div>`).join('');
 function home(){
 const n=C.filter(done).length,nx=C.find(c=>!done(c));
@@ -125,13 +135,19 @@ function quiz(c){const a=answers(c);
 $("quiz").innerHTML=c.Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${opts(q).map(o=>{const on=i in a,cl=!on?'':o===q[1]?' r':o===a[i]?' w':'';return `<button class="opt${cl}" data-q="${i}" ${on?'disabled':''}>${o}${cl===' r'?' (correct)':cl?' (your answer)':''}</button>`}).join('')}<p role="status">${i in a?`<b>${a[i]===q[1]?'Yes.':'Not quite.'}</b> ${q[3]}`:''}</p></fieldset>`).join('')
 +(done(c)?`<div class="score"><p><b>${score(c)} of 3 correct.</b> Course finished.</p><button class="btn" id="again">Take the quiz again</button></div>`:'')}
 
-function course(c){const x=DEEP[c.id],i=C.indexOf(c),b=C[i-1],n=C[i+1];
+function question(q){const i=QS.indexOf(q),b=QS[i-1],n=QS[i+1];
+$("course").innerHTML=`<section class="band plum" style="padding-top:20px"><nav style="margin-bottom:14px"><a href="#questions" style="display:inline-block;padding:10px 0">All questions</a></nav><h1 tabindex="-1">${q.q}</h1><p style="margin-top:18px;font-size:20px">${q.w}</p></section>
+<section class="band"><ul class="ans">${q.A.map(([id,s,t])=>`<li>${win(by[id])}<div><a href="#${id}">${by[id].n}</a>, ${by[id].d}<h2>${s}</h2><p>${t}</p></div></li>`).join('')}</ul><p style="color:var(--soft);margin-top:12px;font-size:16px">The answers are summaries in our words, except where there are quotation marks.</p></section>
+<section class="band pink two"><div><h2>Where they part ways</h2><p>${q.D}</p></div><div><h2>Your turn</h2><p>${q.Y}</p></div></section>
+<nav class="band next" aria-label="Other questions">${b?`<a href="#${b.id}">Previous: ${b.q}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n.id}">Next: ${n.q}</a>`:'<a class="btn" href="#questions">Back to all questions</a>'}</nav>`}
+
+function course(c){const mine=QS.filter(q=>q.A.some(a=>a[0]===c.id));const x=DEEP[c.id],i=C.indexOf(c),b=C[i-1],n=C[i+1];
 $("course").innerHTML=`<section class="band plum top"><nav><a href="#era-${c.era}">All courses</a></nav><div><h1 tabindex="-1">${c.n}</h1><p>${c.d}, ${c.p}</p><p class="q">${c.q}</p><p>${c.h}</p><div class="jump">${[["ideas","Four big ideas"],["deep","Going deeper"],["books","Books"],["test","Quiz"]].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join("")}</div></div><figure><figcaption>${c.cap}</figcaption>${win(c,1)}</figure></section>
 <section class="band life"${c.V?'':' style="grid-template-columns:minmax(0,1fr)"'}><div><h2>The life</h2><p>${c.life}</p></div>${c.V?`<blockquote>${c.V[0]}<footer>${c.V[1]}</footer></blockquote>`:''}</section>
 <section class="band" style="padding-top:0" id="ideas"><h2 style="margin-bottom:24px">Four big ideas</h2><ol class="les">${c.L.map(l=>`<li><div><h3>${l[0]}</h3><p>${l[1]}</p></div><aside><b>For example</b><p>${l[2]}</p></aside></li>`).join('')}</ol></section>
 <section class="band deep" id="deep" style="padding-top:0"><h2>Going deeper</h2><p>Once the four ideas make sense, this part follows the arguments more closely.</p>${x.S.map(([t,b])=>`<article><h3>${t}</h3><div>${b.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('')}</div></article>`).join('')}<article><h3>Before and after</h3><div><p>${x.I}</p></div></article></section>
 <section class="band plum two"><div><h2>A fair objection</h2><p>${c.O}</p></div><div><h2>Try it yourself</h2><p>${c.T}</p></div></section>
-<section class="band two"><div><h2>Words to know</h2><dl>${c.K.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div><div id="books"><h2>What to read next</h2><p style="margin-bottom:18px"><b>Start here.</b> ${c.R}</p><h3 style="margin-bottom:8px">The main works</h3><dl>${x.W.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div></section>
+<section class="band two"><div><h2>Words to know</h2><dl>${c.K.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${mine.length?`<h3 style="margin:28px 0 4px">Compare with others</h3>${mine.map(q=>`<a href="#${q.id}" style="display:block;padding:7px 0">${q.q}</a>`).join('')}`:''}</div><div id="books"><h2>What to read next</h2><p style="margin-bottom:18px"><b>Start here.</b> ${c.R}</p><h3 style="margin-bottom:8px">The main works</h3><dl>${x.W.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div></section>
 <section class="band pink" id="test"><h2>Check what you learned</h2><div id="quiz"></div></section>
 <nav class="band next" aria-label="Other courses">${b?`<a href="#${b.id}">Previous: ${b.n}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n.id}">Next: ${n.n}</a>`:'<a class="btn" href="#home">Back to all courses</a>'}</nav>`;quiz(c)}
 
@@ -141,10 +157,10 @@ if(t.dataset.go){$(t.dataset.go).scrollIntoView();return}
 if(t.id==="again"){delete saved[now.id];save();quiz(now);$("quiz").querySelector("button").focus();return}
 const q=+t.dataset.q;(saved[now.id]??={})[q]=opts(now.Q[q])[[...t.parentNode.querySelectorAll(".opt")].indexOf(t)];save();quiz(now);
 ($("quiz").querySelector(".opt:enabled")||$("again")).focus({preventScroll:true})});
-function route(first){const h=location.hash.slice(1),c=Object.hasOwn(by,h)?by[h]:null;now=c;
-$("home").hidden=!!c;$("course").hidden=!c;
-if(c){course(c);scrollTo(0,0);if(first!==true)$("course").querySelector("h1").focus({preventScroll:true})}
-else{home();const s=h.startsWith("era-")&&$(h);s?s.scrollIntoView():scrollTo(0,0)}}
+function route(first){const h=location.hash.slice(1),c=Object.hasOwn(by,h)?by[h]:null,q=Object.hasOwn(qby,h)?qby[h]:null;now=c;
+$("home").hidden=!!(c||q);$("course").hidden=!(c||q);
+if(c||q){c?course(c):question(q);scrollTo(0,0);if(first!==true)$("course").querySelector("h1").focus({preventScroll:true})}
+else{home();const s=(h.startsWith("era-")||h==="questions")&&$(h);s?s.scrollIntoView():scrollTo(0,0)}}
 addEventListener("hashchange",route);route(true);
 }
 </script></body></html>
