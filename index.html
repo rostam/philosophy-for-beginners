@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Philosophy for beginners</title>
-<meta name="claude:search" content="A set of 30 short beginner courses on great Western philosophers, from Socrates to Slavoj Žižek, in plain language. Each has four lessons with everyday examples, a longer part on the main arguments and books, key words, an objection, an exercise and a quiz, and progress is remembered in the browser. Eleven big questions about being compare several answers. Plum, sky-blue and saffron pages with illustrated arches. Also: philosophy 101, intro to philosophy, history of philosophy course.">
+<meta name="claude:search" content="A set of 30 short beginner courses on great Western philosophers, from Socrates to Slavoj Žižek, in plain language. Each has four lessons with everyday examples, a longer part on the main arguments and books, key words, an objection, an exercise and a quiz, and progress is remembered in the browser. Big questions about being compare several answers, and major books are summarised part by part. Plum, sky-blue and saffron pages with illustrated arches. Also: philosophy 101, intro to philosophy, history of philosophy course.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b15);--ink:light-dark(#2c0f1e,#f8e9e4);--soft:light-dark(#71505f,#cfaebb);--line:light-dark(#e6d3d6,#4c2a3b);--pink:light-dark(#fbe6df,#35172a);--plum:#5b1f3d;--link:light-dark(#8a2350,#f5b9a6);--ok:light-dark(#dff0dd,#1f4430);--no:light-dark(#fbd9d2,#5c2326)}
@@ -28,6 +28,8 @@ p{margin:0;max-width:66ch;text-wrap:pretty}a{color:var(--link)}
 .qs p{font-size:16px;color:var(--soft);line-height:1.35;margin-top:4px}
 .ans{list-style:none;margin:0;padding:0}.ans li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 28px;padding:28px 0;border-top:1px solid var(--line)}.ans li:first-child{border:0;padding-top:0}
 .ans h2{font-size:25px;margin:2px 0 10px}.ans p+p{margin-top:8px}
+.also{display:flex;flex-wrap:wrap;gap:0 26px}.also a{padding:8px 0}
+.lib{list-style:none;margin:0;padding:0}.lib li+li{border-top:1px solid var(--line)}.era .lib a{display:block;padding:13px 0;color:inherit;text-decoration:none}.era .lib li:first-child a{padding-top:0}.lib a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.lib p{line-height:1.35;margin-top:3px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:28px}
 .paths p{margin-top:6px}.paths a{white-space:nowrap;display:inline-block;padding:5px 0;margin-right:16px}
 .era{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:24px 56px;border-top:1px solid var(--line)}
@@ -73,12 +75,13 @@ fieldset{border:0;margin:28px 0 0;padding:0}legend{font-weight:700;font-size:20p
 <section class="band plum hero">
 <div><h1>Philosophy for beginners</h1>
 <p>Short courses on 30 thinkers, from ancient Athens to today. Each one starts with four ideas in plain words and everyday examples. Then it goes deeper into the arguments and the books, and ends with a quick quiz.</p>
-<a class="btn" id="go" href="#socrates">Start with Socrates</a><a href="#questions">Or compare answers to big questions</a><p id="count" hidden></p></div>
+<a class="btn" id="go" href="#socrates">Start with Socrates</a><div class="also"><a href="#questions">Compare answers to big questions</a><a href="#library">Read book summaries</a></div><p id="count" hidden></p></div>
 <svg id="arches" viewBox="0 0 600 560" role="group" aria-label="Six arches, one for each period. The further in, the longer ago."></svg>
 </section>
 <section class="band pink" id="questions"><h2>Big questions about being</h2><p style="margin-top:10px">Pick a question and see how different philosophers answer it, side by side.</p><ul class="qs" id="qs"></ul></section>
 <section class="band"><h2>Or follow a theme</h2><div class="paths" id="paths"></div></section>
 <div id="eras"></div>
+<section class="band pink" id="shelf"></section>
 <section class="band plum"><p>These courses follow the Western tradition, with one thinker from the Islamic world who shaped it. Great traditions from India, China, Africa and elsewhere deserve courses of their own. The explanations simplify, and scholars disagree about many of the details. The reading tips are the way to go deeper.</p></section>
 </main>
 <main id="course" hidden></main>
@@ -90,6 +93,9 @@ fieldset{border:0;margin:28px 0 0;padding:0}legend{font-weight:700;font-size:20p
 <script src="courses/deeper-3.js"></script>
 <script src="courses/deeper-4.js"></script>
 <script src="courses/questions.js"></script>
+<script src="courses/books-1.js"></script>
+<script src="courses/books-2.js"></script>
+<script src="courses/books-3.js"></script>
 <script src="courses/pictures.js"></script>
 <script>
 {
@@ -124,6 +130,9 @@ return `<a href="#era-${e[0]}" aria-label="${e[1]}"><path d="M${x} 560V${y+ry}A$
 const QS=window.QUESTIONS,qby=Object.fromEntries(QS.map(q=>[q.id,q])),last=c=>c.n.replace(/ \(.*/,'').split(' ').pop();
 const short=c=>c.id==="ibn-sina"?"Ibn Sina":last(c);
 $("qs").innerHTML=QS.map(q=>`<li><a href="#${q.id}"><h3>${q.q}</h3><p>${q.A.map(a=>short(by[a[0]])).join(', ')}</p></a></li>`).join('');
+const BK=window.BOOKS,bby=Object.fromEntries(BK.map(b=>[b.id,b]));
+BK.sort((a,b)=>C.indexOf(by[a.c])-C.indexOf(by[b.c]));
+$("shelf").innerHTML=`<h2>Book summaries</h2><p style="margin:10px 0 22px">${BK.length} important books, from Plato to Žižek, summarised part by part in plain words.</p><a class="btn" href="#library">See all book summaries</a>`;
 $("paths").innerHTML=PATHS.map(([q,ids])=>`<div><h3>${q}</h3><p>${ids.map(i=>`<a href="#${i}">${by[i].n}</a>`).join(' ')}</p></div>`).join('');
 function home(){
 const n=C.filter(done).length,nx=C.find(c=>!done(c));
@@ -134,6 +143,16 @@ $("eras").innerHTML=ERAS.map(([k,t,d,s])=>`<section class="band era" id="era-${k
 function quiz(c){const a=answers(c);
 $("quiz").innerHTML=c.Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${opts(q).map(o=>{const on=i in a,cl=!on?'':o===q[1]?' r':o===a[i]?' w':'';return `<button class="opt${cl}" data-q="${i}" ${on?'disabled':''}>${o}${cl===' r'?' (correct)':cl?' (your answer)':''}</button>`}).join('')}<p role="status">${i in a?`<b>${a[i]===q[1]?'Yes.':'Not quite.'}</b> ${q[3]}`:''}</p></fieldset>`).join('')
 +(done(c)?`<div class="score"><p><b>${score(c)} of 3 correct.</b> Course finished.</p><button class="btn" id="again">Take the quiz again</button></div>`:'')}
+
+function library(){
+$("course").innerHTML=`<section class="band plum" style="padding-top:20px"><nav style="margin-bottom:14px"><a href="#home" style="display:inline-block;padding:10px 0">All courses</a></nav><h1 tabindex="-1">Book summaries</h1><p style="margin-top:18px;font-size:20px">Each summary walks through the book part by part, says what to take away, and tells you how to read it. A summary is no substitute for the real thing, but it makes a good map.</p></section>`
++ERAS.map(([k,t,d])=>`<section class="band era"><header><h2>${t}</h2><p>${d}</p></header><ul class="lib">${BK.filter(b=>by[b.c].era===k).map(b=>`<li><a href="#${b.id}"><h3>${b.t}</h3><p>${by[b.c].n}. ${b.g}</p></a></li>`).join('')}</ul></section>`).join('')}
+
+function bookPage(b){const i=BK.indexOf(b),p=BK[i-1],n=BK[i+1],c=by[b.c];
+$("course").innerHTML=`<section class="band plum top"><nav><a href="#library">All book summaries</a></nav><div><h1 tabindex="-1">${b.t}</h1><p>${b.y}</p><p class="q">${b.g}</p><p>From the course on <a href="#${c.id}">${c.n}</a></p></div><figure>${win(c)}</figure></section>
+<section class="band deep"><h2 style="margin-bottom:24px">Part by part</h2>${b.P.map(([t,x])=>`<article><h3>${t}</h3><div><p>${x}</p></div></article>`).join('')}</section>
+<section class="band pink two"><div><h2>What to take away</h2><p>${b.k}</p></div><div><h2>How to read it</h2><p>${b.r}</p></div></section>
+<nav class="band next" aria-label="Other books">${p?`<a href="#${p.id}">Previous: ${p.t}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n.id}">Next: ${n.t}</a>`:'<a class="btn" href="#library">Back to all books</a>'}</nav>`}
 
 function question(q){const i=QS.indexOf(q),b=QS[i-1],n=QS[i+1];
 $("course").innerHTML=`<section class="band plum" style="padding-top:20px"><nav style="margin-bottom:14px"><a href="#questions" style="display:inline-block;padding:10px 0">All questions</a></nav><h1 tabindex="-1">${q.q}</h1><p style="margin-top:18px;font-size:20px">${q.w}</p></section>
@@ -147,7 +166,7 @@ $("course").innerHTML=`<section class="band plum top"><nav><a href="#era-${c.era
 <section class="band" style="padding-top:0" id="ideas"><h2 style="margin-bottom:24px">Four big ideas</h2><ol class="les">${c.L.map(l=>`<li><div><h3>${l[0]}</h3><p>${l[1]}</p></div><aside><b>For example</b><p>${l[2]}</p></aside></li>`).join('')}</ol></section>
 <section class="band deep" id="deep" style="padding-top:0"><h2>Going deeper</h2><p>Once the four ideas make sense, this part follows the arguments more closely.</p>${x.S.map(([t,b])=>`<article><h3>${t}</h3><div>${b.split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('')}</div></article>`).join('')}<article><h3>Before and after</h3><div><p>${x.I}</p></div></article></section>
 <section class="band plum two"><div><h2>A fair objection</h2><p>${c.O}</p></div><div><h2>Try it yourself</h2><p>${c.T}</p></div></section>
-<section class="band two"><div><h2>Words to know</h2><dl>${c.K.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${mine.length?`<h3 style="margin:28px 0 4px">Compare with others</h3>${mine.map(q=>`<a href="#${q.id}" style="display:block;padding:7px 0">${q.q}</a>`).join('')}`:''}</div><div id="books"><h2>What to read next</h2><p style="margin-bottom:18px"><b>Start here.</b> ${c.R}</p><h3 style="margin-bottom:8px">The main works</h3><dl>${x.W.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div></section>
+<section class="band two"><div><h2>Words to know</h2><dl>${c.K.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>${mine.length?`<h3 style="margin:28px 0 4px">Compare with others</h3>${mine.map(q=>`<a href="#${q.id}" style="display:block;padding:7px 0">${q.q}</a>`).join('')}`:''}</div><div id="books"><h2>What to read next</h2><p style="margin-bottom:18px"><b>Start here.</b> ${c.R}</p>${BK.some(b=>b.c===c.id)?`<h3 style="margin-bottom:4px">Summaries on this site</h3><div style="margin-bottom:20px">${BK.filter(b=>b.c===c.id).map(b=>`<a href="#${b.id}" style="display:block;padding:7px 0">${b.t}</a>`).join("")}</div>`:""}<h3 style="margin-bottom:8px">The main works</h3><dl>${x.W.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl></div></section>
 <section class="band pink" id="test"><h2>Check what you learned</h2><div id="quiz"></div></section>
 <nav class="band next" aria-label="Other courses">${b?`<a href="#${b.id}">Previous: ${b.n}</a>`:'<span></span>'}${n?`<a class="btn" href="#${n.id}">Next: ${n.n}</a>`:'<a class="btn" href="#home">Back to all courses</a>'}</nav>`;quiz(c)}
 
@@ -157,9 +176,9 @@ if(t.dataset.go){$(t.dataset.go).scrollIntoView();return}
 if(t.id==="again"){delete saved[now.id];save();quiz(now);$("quiz").querySelector("button").focus();return}
 const q=+t.dataset.q;(saved[now.id]??={})[q]=opts(now.Q[q])[[...t.parentNode.querySelectorAll(".opt")].indexOf(t)];save();quiz(now);
 ($("quiz").querySelector(".opt:enabled")||$("again")).focus({preventScroll:true})});
-function route(first){const h=location.hash.slice(1),c=Object.hasOwn(by,h)?by[h]:null,q=Object.hasOwn(qby,h)?qby[h]:null;now=c;
-$("home").hidden=!!(c||q);$("course").hidden=!(c||q);
-if(c||q){c?course(c):question(q);scrollTo(0,0);if(first!==true)$("course").querySelector("h1").focus({preventScroll:true})}
+function route(first){const h=location.hash.slice(1),c=Object.hasOwn(by,h)?by[h]:null,q=Object.hasOwn(qby,h)?qby[h]:null,b=Object.hasOwn(bby,h)?bby[h]:null,v=c||q||b||h==="library";now=c;
+$("home").hidden=!!v;$("course").hidden=!v;
+if(v){c?course(c):q?question(q):b?bookPage(b):library();scrollTo(0,0);if(first!==true)$("course").querySelector("h1").focus({preventScroll:true})}
 else{home();const s=(h.startsWith("era-")||h==="questions")&&$(h);s?s.scrollIntoView():scrollTo(0,0)}}
 addEventListener("hashchange",route);route(true);
 }
