@@ -1,6 +1,6 @@
 # Philosophy for beginners
 
-28 short courses on great philosophers, from Socrates to Martha Nussbaum, in plain language.
+29 short courses on great philosophers, from Socrates to Slavoj Žižek, in plain language.
 
 **Read it here: https://rostam.github.io/philosophy-for-beginners/**
 
